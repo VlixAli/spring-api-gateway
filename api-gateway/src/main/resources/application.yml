@@ -1,0 +1,29 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: booking-api
+          uri: http://localhost:8899
+          predicates:
+            - Path=/dev/api/**
+          filters:
+            - StripPrefix=1
+        - id: distribution-api
+          uri: http://localhost:8181
+          predicates:
+            - Path=/ndc/**
+          filters:
+            - StripPrefix=1
+        - id: provider-api
+          uri: http://localhost:8081
+          predicates:
+            - Path=/amadeus-connect/**
+          filters:
+            - StripPrefix=1
+server:
+  port: 8888
+
+#logging:
+#  level:
+#    org.springframework.web.reactive.function.client: DEBUG
+#    org.springframework.cloud.gateway: DEBUG
